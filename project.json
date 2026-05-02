@@ -1,0 +1,25 @@
+{
+  "overview": "Rysem is a premium browser-based universal file converter and toolkit. It handles Images, Documents, Data, Audio, Video, Archives, and Code — all processed locally in your browser with no uploads. Features a glassmorphism workspace with batch editing, DOC/DOCX/PDF interop, per-image full editing in batch mode, and Internet Identity login.",
+  "features": [
+    "Batch image conversion with full per-image editor (crop, resize, rotate, filters)",
+    "DOC/DOCX and PDF document conversion — Word to PDF and back",
+    "Internet Identity login with per-user preset and file history storage",
+    "7 file categories: Images, Documents, Data, Audio, Video, Archives, Code",
+    "Glassmorphism UI with dark/light mode and smooth animations",
+    "Tab-based workspace with drag-and-drop file management",
+    "Multi-language support: English, Hindi, Tamil, Spanish, French",
+    "Pro tools: batch rename, file size analyzer, duplicate detector"
+  ],
+  "category": "productivity",
+  "tags": [
+    "file-converter",
+    "image-editor",
+    "document-converter",
+    "docx",
+    "pdf",
+    "internet-identity",
+    "browser-based",
+    "glassmorphism"
+  ],
+  "last_updated": "2026-05-01T21:36:09.617Z"
+}

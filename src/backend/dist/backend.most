@@ -1,0 +1,76 @@
+// Version: 1.0.0
+type ConversionPreset__1068256842 =
+  {
+    category : Text;
+    createdAt : Timestamp__301639476;
+    id : PresetId__8920344;
+    name : Text;
+    settings : Text;
+    sourceFormat : Text;
+    targetFormat : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FileCategory__774585952 =
+  {#archive; #audio; #code; #data; #document; #image; #video};
+type FileId__283657257 = Nat;
+type FileMetadata__245004557 =
+  {
+    category : FileCategory__774585952;
+    createdAt : Timestamp__301639476;
+    format : Text;
+    id : FileId__283657257;
+    name : Text;
+    size : Nat
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PresetId__8920344 = Nat;
+type Timestamp__301639476 = Int;
+type WorkspaceId__377827389 = Nat;
+type WorkspaceTab__145962325 =
+  {
+    activeFileId : ?FileId__283657257;
+    createdAt : Timestamp__301639476;
+    id : WorkspaceId__377827389;
+    name : Text;
+    openFileIds : [FileId__283657257]
+  };
+actor {
+  stable fileStore :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<FileMetadata__245004557>>;
+      var size : Nat__490723111
+    };
+  stable langStore :
+    {var root : Node__46230540<Principal, Text>; var size : Nat__490723111};
+  stable nextFileId : {var val : Nat};
+  stable nextPresetId : {var val : Nat};
+  stable nextWorkspaceId : {var val : Nat};
+  stable presetStore :
+    {
+      var root :
+        Node__46230540<Principal,
+                        List__415060402<ConversionPreset__1068256842>>;
+      var size : Nat__490723111
+    };
+  stable workspaces :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WorkspaceTab__145962325]];
+      var elementIndex : Nat__490723111
+    }
+};

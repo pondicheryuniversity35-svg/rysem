@@ -1,0 +1,66 @@
+type WorkspaceTab = 
+ record {
+   activeFileId: opt FileId;
+   createdAt: Timestamp;
+   id: WorkspaceId;
+   name: text;
+   openFileIds: vec FileId;
+ };
+type WorkspaceId = nat;
+type Timestamp = int;
+type PresetId = nat;
+type FileMetadata = 
+ record {
+   category: FileCategory;
+   createdAt: Timestamp;
+   format: text;
+   id: FileId;
+   name: text;
+   size: nat;
+ };
+type FileId = nat;
+type FileCategory = 
+ variant {
+   archive;
+   audio;
+   code;
+   data;
+   document;
+   image;
+   video;
+ };
+type ConversionPreset = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   id: PresetId;
+   name: text;
+   settings: text;
+   sourceFormat: text;
+   targetFormat: text;
+ };
+service : {
+  addFile: (name: text, size: nat, format: text, category: FileCategory) ->
+   (FileMetadata);
+  addPreset: (name: text, sourceFormat: text, targetFormat: text, settings:
+   text, category: text) -> (ConversionPreset);
+  addWorkspace: (name: text) -> (WorkspaceTab);
+  clearAllData: () -> ();
+  clearFileHistory: () -> ();
+  deleteFile: (id: FileId) -> (bool);
+  deletePreset: (id: PresetId) -> (bool);
+  deleteWorkspace: (id: WorkspaceId) -> (bool);
+  getFile: (id: FileId) -> (opt FileMetadata);
+  getLanguage: () -> (text);
+  getPreset: (id: PresetId) -> (opt ConversionPreset);
+  getWorkspace: (id: WorkspaceId) -> (opt WorkspaceTab) query;
+  listAllPresets: () -> (vec ConversionPreset);
+  listPresetsByCategory: (category: text) -> (vec ConversionPreset);
+  listRecentFiles: () -> (vec FileMetadata);
+  listWorkspaces: () -> (vec WorkspaceTab) query;
+  setLanguage: (lang: text) -> ();
+  updatePreset: (id: PresetId, name: text, sourceFormat: text, targetFormat:
+   text, settings: text, category: text) -> (bool);
+  updateWorkspace: (id: WorkspaceId, name: text, openFileIds: vec FileId,
+   activeFileId: opt FileId) -> (bool);
+}
